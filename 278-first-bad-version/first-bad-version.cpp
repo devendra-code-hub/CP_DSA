@@ -4,16 +4,16 @@
 class Solution {
 public:
     int firstBadVersion(int n) {
-        int left = 1, right = n-1;
-        int ans =n;
-        while(left<=right){
-            int mid = left + (right-left)/2;
-            if(isBadVersion(mid)){
-                ans = mid;
-                right = mid-1;
+        int l=1,h=n, ans=0;
+        while(l<=h){
+            int m=l+(h-l)/2;
+            if(isBadVersion(m)){
+                ans=m;
+                h=m-1;
             }else{
-                left = mid+1;
+                l=m+1;
             }
+
         }
         return ans;
     }
